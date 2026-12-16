@@ -1,320 +1,1377 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>1stLoan.in - 98.4% Instant Loan Sanctions & Free Credit Score</title>
-  <meta name="theme-color" content="#047857">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-          colors: { 
-            brand: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' } 
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1stLoan.in — Compare & Apply for Instant Personal Loans & Credit Cards</title>
+  <meta name="description" content="Compare instant personal loans up to ₹5 Lakh and lifetime-free RuPay UPI credit cards from RBI-registered lenders & top banks. Simple digital process." />
   <style>
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 16px rgba(16, 185, 129, 0.4); }
-      50% { box-shadow: 0 0 28px rgba(16, 185, 129, 0.7); }
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093358;
+      --accent: #00a86b;
+      --accent-hover: #008f5b;
+      --bg: #f4f7fb;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --gold-bg: #fef3c7;
+      --gold-text: #b45309;
     }
-    .pulse-glow { animation: pulseGlow 2.2s infinite; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif; }
+    body { background: var(--bg); color: var(--text-main); line-height: 1.5; }
+    a { text-decoration: none; }
+
+    /* Navbar */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--text-main); font-weight: 600; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 48px 20px 64px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 800; max-width: 720px; margin: 0 auto 12px; line-height: 1.25; }
+    .hero p { font-size: 1.05rem; color: #cbd5e1; max-width: 620px; margin: 0 auto 24px; }
+    .trust-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .trust-pill {
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Smart Eligibility Matcher */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .matcher-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.1);
+      padding: 24px;
+      margin-top: -36px;
+      border: 1px solid var(--border);
+    }
+    .matcher-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .btn-match {
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-match:hover { background: var(--accent-hover); }
+
+    /* Filter Tabs (No Count Labels) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 32px 0 20px;
+      gap: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filter-hint { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
+
+    /* Offer Cards Grid */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .offer-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+    .offer-card.recommended { border: 2px solid var(--accent); }
+    .top-match-ribbon {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .lender-name { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+    .category-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+    .category-badge.card-type { background: var(--gold-bg); color: var(--gold-text); }
+    .highlight-text { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-item span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .metric-item strong { font-size: 0.92rem; color: var(--text-main); }
+
+    .features-list { list-style: none; margin-bottom: 18px; }
+    .features-list li { font-size: 0.85rem; color: #334155; margin-bottom: 5px; padding-left: 18px; position: relative; }
+    .features-list li::before { content: "✓"; color: var(--accent); font-weight: 800; position: absolute; left: 0; }
+
+    .apply-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .apply-btn:hover { background: var(--primary-dark); }
+    .offer-card.recommended .apply-btn { background: var(--accent); }
+    .offer-card.recommended .apply-btn:hover { background: var(--accent-hover); }
+
+    /* Short Videos / Step-by-Step Reels Section */
+    .videos-section {
+      margin: 48px 0 36px;
+    }
+    .section-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .reel-card {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .reel-card:hover { transform: translateY(-4px); }
+    .reel-thumb {
+      position: relative;
+      height: 210px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .reel-thumb.bg-blue { background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%); }
+    .reel-thumb.bg-green { background: linear-gradient(135deg, #065f46 0%, #047857 100%); }
+    .reel-thumb.bg-amber { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .reel-tag {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .reel-card:hover .play-circle { transform: scale(1.1); }
+    .reel-duration {
+      align-self: flex-end;
+      background: rgba(0,0,0,0.55);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .reel-body { padding: 18px; background: #ffffff; color: var(--text-main); flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .reel-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); }
+    .reel-desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+    .watch-link {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Interactive Short Video Player Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(5px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .player-shell {
+      background: #0f172a;
+      color: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+    .player-top {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+    }
+    .player-top-title { font-size: 0.92rem; font-weight: 700; color: #f8fafc; }
+    .close-btn {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .progress-segments {
+      display: flex;
+      gap: 5px;
+      padding: 10px 16px 0;
+      background: #0f172a;
+    }
+    .seg-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      background: #00a86b;
+      transition: width 0.1s linear;
+    }
+    .stage-screen {
+      padding: 22px 20px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 75%);
+    }
+    .step-pill {
+      background: #00a86b;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .phone-mockup {
+      background: #ffffff;
+      color: #0f172a;
+      width: 220px;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin: 16px 0;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      border: 4px solid #334155;
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mock-icon { font-size: 2rem; margin-bottom: 6px; }
+    .mock-title { font-size: 0.92rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .mock-sub { font-size: 0.76rem; color: #475569; line-height: 1.35; }
+    .mock-btn {
+      margin-top: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .caption-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      line-height: 1.45;
+      width: 100%;
+    }
+    .player-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px 16px;
+      background: #1e293b;
+      gap: 10px;
+    }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+    .ctrl-btn.primary-action {
+      background: var(--accent);
+      flex: 1;
+      text-align: center;
+    }
+
+    /* EMI Calculator Section */
+    .emi-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 44px 0;
+    }
+    .emi-section h2 { font-size: 1.35rem; color: var(--primary); margin-bottom: 6px; }
+    .emi-section p.sub { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px; }
+    .emi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center; }
+    .slider-group { margin-bottom: 16px; }
+    .slider-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .emi-result-box {
+      background: #f0f7ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .emi-amount { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 6px 0 14px; }
+    .emi-breakdown { display: flex; justify-content: space-around; font-size: 0.85rem; border-top: 1px solid #cbd5e1; padding-top: 12px; }
+
+    /* Compliance & Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 20px;
+      font-size: 0.84rem;
+    }
+    .footer-inner { max-width: 1140px; margin: 0 auto; }
+    .compliance-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .compliance-box h3 { color: #ffffff; font-size: 0.95rem; margin-bottom: 8px; }
+    .compliance-box p { margin-bottom: 8px; line-height: 1.55; color: #94a3b8; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 18px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.55rem; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-800 antialiased min-h-screen flex justify-center selection:bg-emerald-500 selection:text-white">
+<body>
 
-  <!-- Mobile Frame Container -->
-  <div class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl relative flex flex-col pb-16 border-x border-slate-200">
-    
-    <!-- Top Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-2.5 border-b border-slate-200/80 flex items-center justify-between shadow-xs">
-      <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-emerald-600/30">
-          1L
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-black text-slate-950 tracking-tight text-lg leading-tight">1stLoan<span class="text-emerald-600">.in</span></span>
-            <span class="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">Verified</span>
-          </div>
-          <p class="text-[10px] text-emerald-700 font-bold tracking-wide">Direct Digital Lending Hub</p>
-        </div>
-      </div>
-      
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> RBI Regulated
-        </span>
-      </div>
-    </header>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">1st<span>Loan</span>.in</a>
+      <nav class="nav-links">
+        <a href="#offers" onclick="setCategory('loan')">Personal Loans</a>
+        <a href="#offers" onclick="setCategory('card')">Credit & EMI Cards</a>
+        <a href="#how-to-apply">How to Apply (Videos)</a>
+        <a href="#emi-calc">EMI Calculator</a>
+        <a href="#disclosures">RBI Disclosures</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- LIVE CONVERSION TICKER -->
-    <div class="bg-slate-900 text-white px-3 py-1.5 text-[11px] flex items-center justify-between border-b border-slate-800">
-      <div class="flex items-center gap-2 truncate">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="liveTickerText" class="text-slate-300 font-medium truncate">Rahul K. from Delhi received ₹1,20,000 in bank (3m ago)</span>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Instant Personal Loans & Lifetime-Free Credit Cards</h1>
+    <p>Compare verified offers from RBI-registered NBFCs and leading Indian banks. Check your eligibility in seconds with zero impact on your CIBIL score.</p>
+    <div class="trust-pills">
+      <span class="trust-pill">Paperless Digital KYC</span>
+      <span class="trust-pill">RBI-Registered Lending Partners</span>
+      <span class="trust-pill">Fast Bank Disbursal</span>
+      <span class="trust-pill">UPI RuPay Credit Cards</span>
+    </div>
+  </section>
+
+  <!-- Smart Eligibility Matcher -->
+  <div class="container">
+    <div class="matcher-box">
+      <div class="matcher-title">Find Your Best Approval Match</div>
+      <div class="matcher-grid">
+        <div class="form-group">
+          <label for="empType">Employment Type</label>
+          <select id="empType">
+            <option value="all">All Profiles</option>
+            <option value="salaried">Salaried Employee</option>
+            <option value="self">Self-Employed / Business</option>
+            <option value="student">Student / New to Credit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="incomeSlab">Monthly Income</label>
+          <select id="incomeSlab">
+            <option value="all">Any Income</option>
+            <option value="low">₹8,000 – ₹15,000</option>
+            <option value="mid">₹15,000 – ₹30,000</option>
+            <option value="high">Above ₹30,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="productNeed">Looking For</label>
+          <select id="productNeed">
+            <option value="all">Loans & Credit Cards</option>
+            <option value="loan">Instant Personal Loan / Credit Line</option>
+            <option value="card">Credit Card / No-Cost EMI Card</option>
+          </select>
+        </div>
+        <button class="btn-match" onclick="applySmartFilter()">Show Best Matches</button>
       </div>
-      <span class="text-[10px] font-bold text-emerald-400 shrink-0 ml-1">Live ⚡</span>
     </div>
 
-    <!-- MAIN BODY -->
-    <main class="flex-1 px-4 pt-3.5 space-y-4">
+    <!-- Category Tabs (Clean, without total count numbers) -->
+    <div class="filter-bar" id="offers">
+      <div class="tabs">
+        <button class="tab-btn active" data-cat="all" onclick="setCategory('all')">All Offers</button>
+        <button class="tab-btn" data-cat="loan" onclick="setCategory('loan')">Instant Loans & Credit Lines</button>
+        <button class="tab-btn" data-cat="card" onclick="setCategory('card')">Credit & EMI Cards</button>
+      </div>
+      <div class="filter-hint" id="filterStatus">Select your profile above for tailored matches</div>
+    </div>
 
-      <!-- HERO BANNER -->
-      <div class="bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-950 text-white p-4 rounded-3xl shadow-xl relative overflow-hidden border border-emerald-700/40">
-        <div class="relative z-10 space-y-2.5">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-              <span>✦</span> 98.4% Guaranteed Approval
-            </span>
-            <span class="text-[10px] text-emerald-200/80 font-semibold">• Zero Advance Fee</span>
+    <!-- Offers Grid -->
+    <div class="offers-grid" id="offersGrid"></div>
+
+    <!-- Built-In Short Videos: How to Apply & Loan Awareness -->
+    <section class="videos-section" id="how-to-apply">
+      <h2 class="section-heading">How to Apply — Quick Video Guides</h2>
+      <p class="section-sub">Watch 20-second step-by-step animated guides so you can complete your application smoothly without rejection.</p>
+
+      <div class="reels-grid">
+        <!-- Short Video 1 -->
+        <div class="reel-card" onclick="openReel(0)">
+          <div class="reel-thumb bg-blue">
+            <span class="reel-tag">STEP-BY-STEP GUIDE</span>
+            <div class="play-circle">&#9654;</div>
+            <span class="reel-duration">0:20 • Animated Reel</span>
           </div>
-
-          <div>
-            <h1 class="text-xl font-black tracking-tight leading-snug">
-              Instant Pre-Approved Loans <br>
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200">Seedhe Bank Me 5 Mins Mein</span>
-            </h1>
-            <p class="text-xs text-slate-300 mt-1 font-medium">Verified RBI NBFC partners se 1-click me direct apply karein. Low CIBIL score (550+) par bhi loan available.</p>
+          <div class="reel-body">
+            <div>
+              <div class="reel-title">Instant Loan Kaise Apply Karein (4 Easy Steps)</div>
+              <p class="reel-desc">Profile select karne se lekar PAN/Aadhaar KYC aur bank account mein paise aane tak ka poora process dekhein.</p>
+            </div>
+            <span class="watch-link">Watch Step-by-Step Video &rarr;</span>
           </div>
+        </div>
 
-          <!-- Trust Signals Grid -->
-          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-emerald-700/50 text-center">
-            <div class="bg-emerald-950/60 p-2 rounded-xl border border-emerald-700/30">
-              <span class="block text-emerald-300 font-black text-sm">₹10 Lakh</span>
-              <span class="text-[9px] text-slate-300 uppercase font-semibold">Max Limit</span>
+        <!-- Short Video 2 -->
+        <div class="reel-card" onclick="openReel(1)">
+          <div class="reel-thumb bg-green">
+            <span class="reel-tag">UPI CREDIT CARD GUIDE</span>
+            <div class="play-circle">&#9654;</div>
+            <span class="reel-duration">0:20 • Animated Reel</span>
+          </div>
+          <div class="reel-body">
+            <div>
+              <div class="reel-title">Lifetime-Free RuPay UPI Card Kaise Banwayein</div>
+              <p class="reel-desc">Bina income proof ke digital KYC se RuPay card activate karein aur PhonePe / GPay par Scan &amp; Pay shuru karein.</p>
             </div>
-            <div class="bg-emerald-950/60 p-2 rounded-xl border border-emerald-700/30">
-              <span class="block text-emerald-300 font-black text-sm">5 Mins</span>
-              <span class="text-[9px] text-slate-300 uppercase font-semibold">Direct Disbursal</span>
+            <span class="watch-link">Watch Card Setup Video &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Short Video 3 -->
+        <div class="reel-card" onclick="openReel(2)">
+          <div class="reel-thumb bg-amber">
+            <span class="reel-tag">APPROVAL & SAFETY TIPS</span>
+            <div class="play-circle">&#9654;</div>
+            <span class="reel-duration">0:20 • Animated Reel</span>
+          </div>
+          <div class="reel-body">
+            <div>
+              <div class="reel-title">Loan Approval Badhane Ke 3 Rules &amp; Fraud Alert</div>
+              <p class="reel-desc">Application reject hone se kaise bachein aur fake loan apps ke bajay RBI-registered partners hi kyun chunein.</p>
             </div>
-            <div class="bg-emerald-950/60 p-2 rounded-xl border border-emerald-700/30">
-              <span class="block text-amber-300 font-black text-sm">550+</span>
-              <span class="text-[9px] text-slate-300 uppercase font-semibold">Score Accepted</span>
-            </div>
+            <span class="watch-link">Watch Safety Guide &rarr;</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- DIRECT 1-CLICK OFFICIAL CIBIL CARD -->
-      <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-4.5 rounded-3xl shadow-xl border border-emerald-500/40 relative overflow-hidden">
-        <div class="space-y-1">
-          <span class="text-[9px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 tracking-wider">
-            Official Bureau Report
-          </span>
-          <h2 class="font-black text-slate-100 text-base leading-snug mt-1">
-            Check Free CIBIL Score Online
-          </h2>
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            Official Bureau portal par apna score dekhein with full credit report. 100% Free • Score par koi negative impact nahi.
-          </p>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 text-[10px] text-emerald-400 font-bold">
-            <span>✓ OTP Verified</span>
-            <span>•</span>
-            <span>Instant PDF Report</span>
-          </div>
-          <!-- Pure Direct HTML Anchor Tag -->
-          <a href="https://sales.gromo.in/c/2_tnzOsEHy7BRbDkZqaMG" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition flex items-center gap-1.5 pulse-glow active:scale-95 shrink-0 text-center">
-            <span>Check Free Score ↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- SECTION TITLE -->
-      <div class="flex items-center justify-between px-1 pt-1">
+    <!-- Interactive EMI Calculator -->
+    <section class="emi-section" id="emi-calc">
+      <h2>Personal Loan EMI Calculator</h2>
+      <p class="sub">Estimate your monthly installment before applying with any lending partner.</p>
+      <div class="emi-grid">
         <div>
-          <h3 class="font-black text-slate-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-            <span>⚡</span> Top Instant Loan Partners
-          </h3>
-          <p class="text-[11px] text-slate-500 font-semibold">Direct 1-click apply • Koi double form nahi</p>
-        </div>
-      </div>
-
-      <!-- 7 DIRECT HARDCODED LOAN CARDS -->
-      <div class="space-y-3">
-
-        <!-- 1. MoneyView -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300 uppercase tracking-wider">Lowest Interest • 99% Pre-Approved</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">MoneyView Personal Loan</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ Sanction in 5 mins</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹10.0L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.33% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">3 to 60 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">100% Online</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/mv/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 2. KreditBee -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-blue-50 text-blue-800 border-blue-300 uppercase tracking-wider">Instant Bank Disbursal ⚡</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">KreditBee Instant Cash</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ Direct Account Transfer</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹4.0L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.25% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">3 to 24 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">100% Online</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/kb/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 3. ZapCash -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-purple-50 text-purple-800 border-purple-300 uppercase tracking-wider">No Income Proof Needed</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">ZapCash Quick Loan</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ 100% Digital Flow</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹1.5L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.35% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">3 to 12 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">100% Online</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/xa/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 4. True Balance -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-amber-50 text-amber-900 border-amber-300 uppercase tracking-wider">Low CIBIL Friendly (550+)</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">True Balance Instant Loan</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ Sanction within 2 mins</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹1.0L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.49% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">2 to 12 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">Low CIBIL OK</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/tz/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 5. Rimfincorp -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-teal-50 text-teal-800 border-teal-300 uppercase tracking-wider">High Limit Sanction</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">Rimfincorp Personal Loan</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ Flexible Repayment</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹5.0L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.29% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">6 to 48 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">100% Online</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/ra/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 6. Lendingplate -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-800 border-indigo-300 uppercase tracking-wider">Fast Processing</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">Lendingplate Personal Loan</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ Verified RBI NBFC</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹2.5L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.5% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">3 to 15 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">100% Online</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/lp/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-        <!-- 7. Ring Instant Credit -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-[9px] font-black px-2 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-300 uppercase tracking-wider">Zero Paperwork Credit</span>
-              <h4 class="font-black text-slate-900 text-sm mt-1.5">Ring Instant Credit Line</h4>
-              <p class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">⚡ UPI Scan & Pay Ready</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-black text-slate-950">Up to ₹1.0L</span>
-              <p class="text-[10px] text-slate-500 font-semibold">1.49% / mo</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-xl font-semibold border border-slate-100">
-            <div>Tenure: <strong class="text-slate-900">1 to 12 Mos</strong></div>
-            <div>Sanction: <strong class="text-emerald-700 font-bold">Instant Activation</strong></div>
-          </div>
-          <a href="https://loan.gromo.in/rn/k83rU999fS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-98">
-            <span>Apply Now (1-Click) ⚡</span>
-          </a>
-        </div>
-
-      </div>
-
-      <!-- EMI CALCULATOR SECTION -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
-        <h2 class="font-black text-slate-900 text-sm flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">🧮</span>
-          Personal Loan EMI Calculator
-        </h2>
-
-        <div class="space-y-3.5 text-xs font-bold text-slate-700">
-          <div>
-            <div class="flex justify-between text-slate-800 mb-1">
+          <div class="slider-group">
+            <div class="slider-header">
               <span>Loan Amount</span>
-              <span id="emi-amount-val" class="font-black text-emerald-700 text-sm">₹ 2,00,000</span>
+              <span id="loanAmtVal">₹50,000</span>
             </div>
-            <input type="range" id="emi-amount" min="10000" max="1500000" step="10000" value="200000" oninput="calcEmi()" class="w-full accent-emerald-600">
+            <input type="range" id="loanAmt" min="5000" max="500000" step="5000" value="50000" oninput="calculateEMI()" />
           </div>
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Interest Rate (p.a.)</span>
+              <span id="rateVal">18%</span>
+            </div>
+            <input type="range" id="interestRate" min="11" max="36" step="0.5" value="18" oninput="calculateEMI()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Tenure (Months)</span>
+              <span id="tenureVal">12 Months</span>
+            </div>
+            <input type="range" id="tenureMonths" min="3" max="60" step="3" value="12" oninput="calculateEMI()" />
+          </div>
+        </div>
+        <div class="emi-result-box">
+          <div style="font-size: 0.9rem; color: #475569; font-weight: 600;">Estimated Monthly EMI</div>
+          <div class="emi-amount" id="monthlyEmi">₹4,584</div>
+          <div class="emi-breakdown">
+            <div>
+              <div style="color:#64748b;">Principal</div>
+              <strong id="principalDisp">₹50,000</strong>
+            </div>
+            <div>
+              <div style="color:#64748b;">Total Interest</div>
+              <strong id="interestDisp">₹5,008</strong>
+            </div>
+            <div>
+              <div style="color:#64748b;">Total Payable</div>
+              <strong id="totalDisp">₹55,008</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
+  <!-- Short Video Modal Player -->
+  <div class="modal-backdrop" id="reelModal" onclick="if(event.target===this) closeReel()">
+    <div class="player-shell">
+      <div class="player-top">
+        <span class="player-top-title" id="modalReelTitle">How to Apply</span>
+        <button class="close-btn" onclick="closeReel()">&times;</button>
+      </div>
+      <div class="progress-segments" id="progressSegments"></div>
+      <div class="stage-screen" id="stageScreen"></div>
+      <div class="player-controls">
+        <button class="ctrl-btn" onclick="prevSlide()">&larr; Prev</button>
+        <button class="ctrl-btn" id="pauseBtn" onclick="togglePlay()">Pause</button>
+        <button class="ctrl-btn" onclick="nextSlide()">Next &rarr;</button>
+        <button class="ctrl-btn primary-action" onclick="jumpToApply()">Apply Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & RBI Compliance Disclosures -->
+  <footer id="disclosures">
+    <div class="footer-inner">
+      <div class="compliance-box">
+        <h3>Important Regulatory & Lending Disclosures (RBI Digital Lending Guidelines)</h3>
+        <p><strong>Platform Role:</strong> 1stLoan.in operates strictly as a financial product discovery and lead-facilitation platform. We are not a bank or NBFC and do not issue loans or credit cards directly. Final approval, credit limits, interest rates, and disbursals are solely at the discretion of the respective RBI-regulated bank or NBFC partner.</p>
+        <p><strong>APR, Tenure & Representative Example:</strong> Personal loan tenures typically range from 3 months to 60 months. Annual Percentage Rates (APR) generally vary between 11.99% and 36% per annum depending on applicant credit profile and lender policy, plus applicable processing fees (typically 1%–5% + GST). <em>Representative Example:</em> For a ₹50,000 loan for 12 months at 18% p.a. reducing interest rate, monthly EMI is approx. ₹4,584, total interest is ₹5,008, and total repayment (excluding processing fee) is ₹55,008.</p>
+        <p><strong>Data Privacy:</strong> Clicking "Check Eligibility & Apply" redirects you to the official partner onboarding journey. We do not store your Aadhaar, PAN, or bank credentials on this website.</p>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 1stLoan.in — All Rights Reserved.</div>
+        <div>Contact: support@1stloan.in | India</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      // PERSONAL LOANS & CREDIT LINES (13)
+      {
+        name: "Moneyview Personal Loan",
+        type: "loan",
+        badge: "Personal Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹5 Lakh",
+        metric2Label: "Min. Income",
+        metric2Value: "₹13,500 / mo",
+        summary: "High-approval digital personal loan with flexible EMIs up to 60 months.",
+        features: ["Instant eligibility check in 2 mins", "Salaried & Self-employed eligible", "Direct bank transfer within hours"],
+        url: "https://loan.gromo.in/mv/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 10
+      },
+      {
+        name: "KreditBee Instant Loan",
+        type: "loan",
+        badge: "Instant Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹3,000 – ₹5 Lakh",
+        metric2Label: "Disbursal Speed",
+        metric2Value: "15 Minutes",
+        summary: "Fast online personal loans for salaried professionals and self-employed individuals.",
+        features: ["Online paperless KYC", "Flexible repayment tenures", "Minimal documentation"],
+        url: "https://loan.gromo.in/kb/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid", "high"],
+        priority: 9
+      },
+      {
+        name: "mPokket Instant Loan",
+        type: "loan",
+        badge: "Student & Salaried",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹500 – ₹45,000",
+        metric2Label: "Best For",
+        metric2Value: "Students & Beginners",
+        summary: "Quick pocket loans designed for college students and young salaried earners.",
+        features: ["No prior CIBIL history required", "Instant UPI / Bank disbursal", "Easy short-term repayment"],
+        url: "https://loan.gromo.in/mp/k83rU999fS",
+        profiles: ["student", "salaried"],
+        incomes: ["low", "mid"],
+        priority: 9
+      },
+      {
+        name: "BharatPe Credit Line",
+        type: "loan",
+        badge: "Business Credit Line",
+        metric1Label: "Credit Limit",
+        metric1Value: "Up to ₹5 Lakh",
+        metric2Label: "Best For",
+        metric2Value: "Merchants & Business",
+        summary: "Flexible revolving credit line tailored for shopkeepers, merchants, and self-employed.",
+        features: ["Pay interest only on amount used", "Zero collateral required", "Easy daily or monthly repayment"],
+        url: "https://loan.gromo.in/bo/k83rU999fS",
+        profiles: ["self"],
+        incomes: ["low", "mid", "high"],
+        priority: 10
+      },
+      {
+        name: "TrueBalance Personal Loan",
+        type: "loan",
+        badge: "Quick Cash Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹1,000 – ₹1.25 Lakh",
+        metric2Label: "Approval Time",
+        metric2Value: "Under 10 Mins",
+        summary: "RBI-licensed instant personal loan app with simple KYC and quick approval.",
+        features: ["Low CIBIL friendly options", "Digital verification", "Flexible 3 to 12 month EMIs"],
+        url: "https://loan.gromo.in/tp/k83rU999fS",
+        profiles: ["salaried", "self", "student"],
+        incomes: ["low", "mid"],
+        priority: 8
+      },
+      {
+        name: "Lendingplate Personal Loan",
+        type: "loan",
+        badge: "Salaried Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹10,000 – ₹2.5 Lakh",
+        metric2Label: "Disbursal",
+        metric2Value: "Same Day",
+        summary: "Urgent short-term personal loans exclusively designed for salaried individuals.",
+        features: ["Fast digital bank statement check", "No physical paperwork", "Transparent fee structure"],
+        url: "https://loan.gromo.in/lp/k83rU999fS",
+        profiles: ["salaried"],
+        incomes: ["mid", "high"],
+        priority: 8
+      },
+      {
+        name: "CreditSea Instant Loan",
+        type: "loan",
+        badge: "Personal Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹2 Lakh",
+        metric2Label: "Process",
+        metric2Value: "Digital KYC",
+        summary: "Quick digital credit access for salaried professionals facing urgent cash needs.",
+        features: ["Instant online approval", "Direct account transfer", "Simple PAN & Aadhaar KYC"],
+        url: "https://loan.gromo.in/cj/k83rU999fS",
+        profiles: ["salaried"],
+        incomes: ["mid", "high"],
+        priority: 7
+      },
+      {
+        name: "Ram Fincorp Instant Loan",
+        type: "loan",
+        badge: "NBFC Personal Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹2 Lakh",
+        metric2Label: "Disbursal",
+        metric2Value: "30 Minutes",
+        summary: "RBI-registered NBFC offering fast salaried personal loans with minimal steps.",
+        features: ["Quick approval for salaried staff", "No hidden charges", "Flexible repayment plans"],
+        url: "https://loan.gromo.in/ra/k83rU999fS",
+        profiles: ["salaried"],
+        incomes: ["mid", "high"],
+        priority: 7
+      },
+      {
+        name: "Credme Personal Loan",
+        type: "loan",
+        badge: "Instant Credit",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹1.5 Lakh",
+        metric2Label: "KYC",
+        metric2Value: "Paperless",
+        summary: "Fast online personal loan matching for immediate financial requirements.",
+        features: ["Quick eligibility check", "Digital e-Sign agreement", "Fast bank credit"],
+        url: "https://loan.gromo.in/cw/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid"],
+        priority: 6
+      },
+      {
+        name: "Kamkashi Instant Loan",
+        type: "loan",
+        badge: "Personal Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹1 Lakh",
+        metric2Label: "Approval",
+        metric2Value: "Fast Digital",
+        summary: "Hassle-free short-term personal loans with quick online verification.",
+        features: ["Simple mobile application", "Minimal document upload", "Direct bank transfer"],
+        url: "https://loan.gromo.in/xk/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid"],
+        priority: 6
+      },
+      {
+        name: "Mflot Personal Loan",
+        type: "loan",
+        badge: "Digital Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹1 Lakh",
+        metric2Label: "Process",
+        metric2Value: "Online KYC",
+        summary: "Quick short-term cash loans for urgent personal or medical expenses.",
+        features: ["Zero branch visits", "Instant status tracking", "Easy online repayment"],
+        url: "https://loan.gromo.in/mx/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid"],
+        priority: 6
+      },
+      {
+        name: "Zapcash Instant Loan",
+        type: "loan",
+        badge: "Quick Cash",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹3,000 – ₹1 Lakh",
+        metric2Label: "Speed",
+        metric2Value: "Instant Review",
+        summary: "Fast micro-to-mid size personal loans for everyday cash flow gaps.",
+        features: ["Digital onboarding", "Quick PAN & Aadhaar verification", "Direct bank payout"],
+        url: "https://loan.gromo.in/xa/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid"],
+        priority: 6
+      },
+      {
+        name: "Tez Credit Loan",
+        type: "loan",
+        badge: "Express Loan",
+        metric1Label: "Loan Amount",
+        metric1Value: "₹5,000 – ₹1 Lakh",
+        metric2Label: "Turnaround",
+        metric2Value: "Same Day",
+        summary: "Express personal credit for salaried applicants seeking rapid disbursal.",
+        features: ["Minimal paperwork", "Fast digital underwriting", "Transparent EMI schedule"],
+        url: "https://loan.gromo.in/tz/k83rU999fS",
+        profiles: ["salaried"],
+        incomes: ["low", "mid"],
+        priority: 6
+      },
+
+      // CREDIT CARDS & EMI CARDS (9)
+      {
+        name: "Bajaj Finserv Insta EMI Card",
+        type: "card",
+        badge: "No-Cost EMI Card",
+        metric1Label: "Pre-Approved Limit",
+        metric1Value: "Up to ₹3 Lakh",
+        metric2Label: "Partner Stores",
+        metric2Value: "1.5 Lakh+ Stores",
+        summary: "Shop for mobiles, electronics & appliances on Easy No-Cost EMIs online & offline.",
+        features: ["Digital card activation", "Accepted on Amazon, Flipkart & offline", "Zero foreclosure charges"],
+        url: "https://loan.gromo.in/bf/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid", "high"],
+        priority: 10
+      },
+      {
+        name: "Kiwi RuPay Credit Card",
+        type: "card",
+        badge: "Lifetime Free UPI",
+        metric1Label: "Annual Fee",
+        metric1Value: "₹0 (Lifetime Free)",
+        metric2Label: "UPI Rewards",
+        metric2Value: "1.5% Cashback",
+        summary: "Virtual RuPay credit card built for Scan & Pay UPI rewards directly to bank.",
+        features: ["Lifetime Free — zero joining/annual fee", "Instant virtual card issuance", "Scan & pay at any merchant QR"],
+        url: "https://sales.gromo.in/ky/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 10
+      },
+      {
+        name: "HDFC Bank Pixel Play Card",
+        type: "card",
+        badge: "5% Cashback Card",
+        metric1Label: "Top Cashback",
+        metric1Value: "5% on Chosen Packs",
+        metric2Label: "Card Variant",
+        metric2Value: "RuPay / Visa Digital",
+        summary: "Customizable digital credit card with 5% cashback on Zomato, Blinkit, Myntra & more.",
+        features: ["Choose your own 5% cashback brands", "Instant digital card via PayZapp", "1% cashback on UPI spends (RuPay)"],
+        url: "https://sales.gromo.in/hpx/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 9
+      },
+      {
+        name: "Axis Bank Neo Credit Card",
+        type: "card",
+        badge: "Shopping & Dining",
+        metric1Label: "Zomato Offer",
+        metric1Value: "40% Off Twice/Mo",
+        metric2Label: "Utility / Blinkit",
+        metric2Value: "5% – 10% Off",
+        summary: "Popular entry-level credit card with high approval rate and everyday app discounts.",
+        features: ["Up to ₹120 off on Zomato orders", "5% off on utility bills via Paytm", "10% off on Blinkit & BookMyShow"],
+        url: "https://sales.gromo.in/ack/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 9
+      },
+      {
+        name: "Uni GoldX Credit Card",
+        type: "card",
+        badge: "Lifetime Free Gold",
+        metric1Label: "Annual Fee",
+        metric1Value: "₹0 (Lifetime Free)",
+        metric2Label: "Rewards",
+        metric2Value: "1% 24K Digital Gold",
+        summary: "Earn real 24K digital gold on every spend plus 0% forex markup on international trips.",
+        features: ["1% assured 24K gold rewards", "5% value back on brand vouchers", "UPI Scan & Pay enabled"],
+        url: "https://sales.gromo.in/ug/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 8
+      },
+      {
+        name: "IndusInd Platinum RuPay Card",
+        type: "card",
+        badge: "Lifetime Free UPI",
+        metric1Label: "Annual Fee",
+        metric1Value: "₹0 (Lifetime Free)",
+        metric2Label: "UPI Rewards",
+        metric2Value: "2 Points / ₹100",
+        summary: "Lifetime-free RuPay credit card for seamless UPI QR payments and fuel surcharge waiver.",
+        features: ["Zero joining and annual fees", "Link directly to GPay, PhonePe, Paytm", "1% fuel surcharge waiver"],
+        url: "https://sales.gromo.in/di/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 8
+      },
+      {
+        name: "Roar UPI Credit Card (RuPay)",
+        type: "card",
+        badge: "RuPay UPI Card",
+        metric1Label: "Network",
+        metric1Value: "RuPay UPI Enabled",
+        metric2Label: "Onboarding",
+        metric2Value: "Digital KYC",
+        summary: "Digital-first RuPay credit card designed for instant UPI credit payments anywhere.",
+        features: ["Fast digital KYC approval", "Works on all UPI apps", "Easy statement & EMI conversion"],
+        url: "https://sales.gromo.in/rr/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["low", "mid", "high"],
+        priority: 8
+      },
+      {
+        name: "CheQ AU Credit Card",
+        type: "card",
+        badge: "Bill Pay Rewards",
+        metric1Label: "Issuer Bank",
+        metric1Value: "AU Small Finance Bank",
+        metric2Label: "Key Benefit",
+        metric2Value: "Accelerated Rewards",
+        summary: "Co-branded credit card offering extra rewards on bill payments and online shopping.",
+        features: ["Instant digital application", "Special rewards on CheQ app", "Easy EMI conversion on spends"],
+        url: "https://sales.gromo.in/ca/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 7
+      },
+      {
+        name: "BOBCARD (Bank of Baroda)",
+        type: "card",
+        badge: "Bank Credit Card",
+        metric1Label: "Rewards",
+        metric1Value: "5X Reward Points",
+        metric2Label: "EMI Option",
+        metric2Value: "Smart EMI 6-36 Mo",
+        summary: "Trusted bank credit card with 5X rewards on dining, online shopping & utility bills.",
+        features: ["Wide merchant acceptance", "1% fuel surcharge waiver", "Online video KYC"],
+        url: "https://sales.gromo.in/co/k83rU999fS",
+        profiles: ["salaried", "self"],
+        incomes: ["mid", "high"],
+        priority: 7
+      }
+    ];
+
+    /* Built-in Animated Short Video Scripts (Step-by-Step) */
+    const reelsData = [
+      {
+        title: "Instant Loan Kaise Apply Karein (4 Steps)",
+        targetCategory: "loan",
+        slides: [
+          {
+            step: "Step 1 of 4",
+            icon: "🎯",
+            mockTitle: "Apna Profile Chunein",
+            mockSub: "Salaried, Self-Employed ya Student select karein",
+            mockBtn: "Show Best Matches",
+            caption: "Sabse pehle upar diye gaye filter mein apna Employment Type aur Monthly Income select karein taaki aapko best approval wale lenders dikhein."
+          },
+          {
+            step: "Step 2 of 4",
+            icon: "🏦",
+            mockTitle: "Verified Lender Select Karein",
+            mockSub: "Moneyview, KreditBee, mPokket ya BharatPe chunein",
+            mockBtn: "Check Eligibility & Apply →",
+            caption: "Apni zaroorat ke hisaab se loan amount dekhein aur 'Check Eligibility & Apply' button par click karke official partner page par jayein."
+          },
+          {
+            step: "Step 3 of 4",
+            icon: "📱",
+            mockTitle: "PAN + Aadhaar Digital KYC",
+            mockSub: "Mobile OTP aur selfie se 2-minute verification",
+            mockBtn: "KYC Verified ✓",
+            caption: "Apna mobile number, PAN card aur Aadhaar OTP daal kar paperless KYC poora karein. Koi physical document dene ki zaroorat nahi hai."
+          },
+          {
+            step: "Step 4 of 4",
+            icon: "💸",
+            mockTitle: "Direct Bank Disbursal",
+            mockSub: "Offer accept karein aur bank account mein paise payein",
+            mockBtn: "Amount Credited ✓",
+            caption: "Apna EMI plan aur interest rate check karke e-Sign karein. Approval ke baad loan amount seedha aapke bank account mein transfer ho jata hai."
+          }
+        ]
+      },
+      {
+        title: "Lifetime-Free RuPay UPI Card Setup",
+        targetCategory: "card",
+        slides: [
+          {
+            step: "Step 1 of 4",
+            icon: "💳",
+            mockTitle: "RuPay UPI Card Chunein",
+            mockSub: "Kiwi, IndusInd Platinum, Roar ya HDFC Pixel",
+            mockBtn: "Apply for Free Card →",
+            caption: "'Credit & EMI Cards' tab mein jayein aur apni pasand ka Lifetime-Free RuPay Credit Card select karein."
+          },
+          {
+            step: "Step 2 of 4",
+            icon: "📹",
+            mockTitle: "5-Minute Online Video KYC",
+            mockSub: "Ghar baithe PAN card dikha kar KYC complete karein",
+            mockBtn: "Video KYC Done ✓",
+            caption: "Basic details bharne ke baad bank ke official link par chota sa Video KYC complete karein — koi branch visit nahi."
+          },
+          {
+            step: "Step 3 of 4",
+            icon: "📲",
+            mockTitle: "Instant Virtual Card",
+            mockSub: "Physical card aane se pehle hi card number ready",
+            mockBtn: "Card Activated ✓",
+            caption: "Approval milte hi aapka Virtual RuPay Card turant generate ho jata hai, jise aap bina physical card ka intezar kiye use kar sakte hain."
+          },
+          {
+            step: "Step 4 of 4",
+            icon: "⚡",
+            mockTitle: "GPay / PhonePe Se Link Karein",
+            mockSub: "Merchant QR scan karein aur cashback kamayein",
+            mockBtn: "Scan & Pay Ready ✓",
+            caption: "Apne UPI app (GPay, PhonePe, Paytm) mein 'Add RuPay Credit Card' par jayein aur har merchant payment par rewards/cashback payein."
+          }
+        ]
+      },
+      {
+        title: "Loan Approval Tips & Fraud Alert",
+        targetCategory: "all",
+        slides: [
+          {
+            step: "Rule 1 of 3",
+            icon: "🛡️",
+            mockTitle: "Ek Saath 5 Jagah Apply Na Karein",
+            mockSub: "Zyada inquiries se CIBIL score kam hota hai",
+            mockBtn: "1-2 Best Match Chunein",
+            caption: "Ek hi din mein 5-6 apps par apply karne se hard inquiries badhti hain aur loan reject ho sakta hai. Sirf 1 ya 2 matched lenders par hi apply karein."
+          },
+          {
+            step: "Rule 2 of 3",
+            icon: "🚫",
+            mockTitle: "Kabhi Advance Fee Na Dein",
+            mockSub: "RBI-registered lenders pehle paise nahi mangte",
+            mockBtn: "100% Safe Process",
+            caption: "Agar koi app ya agent loan approve karne ke naam par pehle processing fee ya GST mangta hai, toh woh fraud hai. Processing fee hamesha loan amount se kat kar aati hai."
+          },
+          {
+            step: "Rule 3 of 3",
+            icon: "📈",
+            mockTitle: "Time Par EMI = Higher Limit",
+            mockSub: "Auto-debit (e-NACH) on rakhein",
+            mockBtn: "CIBIL Score Boost ↑",
+            caption: "Apni pehli choti EMI ya credit card bill time par bharein. Isse aapka CIBIL score tezi se badhta hai aur agli baar bada loan kam interest par milta hai."
+          }
+        ]
+      }
+    ];
+
+    let activeCategory = "all";
+    let currentReelIdx = 0;
+    let currentSlideIdx = 0;
+    let slideTimer = null;
+    let progressTimer = null;
+    let isPlaying = true;
+    const SLIDE_DURATION = 5000; // 5 seconds per step
+
+    function renderOffers(list, highlightTop = false) {
+      const grid = document.getElementById("offersGrid");
+      grid.innerHTML = "";
+
+      list.forEach((item, index) => {
+        const isTop = highlightTop && index < 3;
+        const card = document.createElement("div");
+        card.className = `offer-card${isTop ? " recommended" : ""}`;
+
+        card.innerHTML = `
+          ${isTop ? `<div class="top-match-ribbon">Top Match</div>` : ""}
           <div>
-            <div cla
+            <div class="card-header">
+              <div class="lender-name">${item.name}</div>
+              <span class="category-badge ${item.type === "card" ? "card-type" : ""}">${item.badge}</span>
+            </div>
+            <p class="highlight-text">${item.summary}</p>
+            <div class="metrics">
+              <div class="metric-item">
+                <span>${item.metric1Label}</span>
+                <strong>${item.metric1Value}</strong>
+              </div>
+              <div class="metric-item">
+                <span>${item.metric2Label}</span>
+                <strong>${item.metric2Value}</strong>
+              </div>
+            </div>
+            <ul class="features-list">
+              ${item.features.map(f => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="apply-btn">
+            Check Eligibility & Apply &rarr;
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      const statusEl = document.getElementById("filterStatus");
+      if (cat === "loan") statusEl.textContent = "Showing Personal Loans & Credit Lines";
+      else if (cat === "card") statusEl.textContent = "Showing Credit Cards & No-Cost EMI Cards";
+      else statusEl.textContent = "Select your profile above for tailored matches";
+
+      const filtered = cat === "all" ? products : products.filter(p => p.type === cat);
+      renderOffers(filtered, false);
+    }
+
+    function applySmartFilter() {
+      const emp = document.getElementById("empType").value;
+      const inc = document.getElementById("incomeSlab").value;
+      const need = document.getElementById("productNeed").value;
+
+      activeCategory = need;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === need);
+      });
+
+      const filtered = products
+        .filter(p => (need === "all" || p.type === need))
+        .filter(p => (emp === "all" || p.profiles.includes(emp)))
+        .filter(p => (inc === "all" || p.incomes.includes(inc)))
+        .sort((a, b) => b.priority - a.priority);
+
+      document.getElementById("filterStatus").textContent = "Top matched offers highlighted for your profile";
+      renderOffers(filtered, true);
+      document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* Short Video Modal Controls */
+    function openReel(reelIndex) {
+      currentReelIdx = reelIndex;
+      currentSlideIdx = 0;
+      isPlaying = true;
+      document.getElementById("pauseBtn").textContent = "Pause";
+      document.getElementById("modalReelTitle").textContent = reelsData[reelIndex].title;
+      document.getElementById("reelModal").classList.add("open");
+      renderReelSlide();
+    }
+
+    function closeReel() {
+      document.getElementById("reelModal").classList.remove("open");
+      clearTimers();
+    }
+
+    function clearTimers() {
+      if (slideTimer) clearTimeout(slideTimer);
+      if (progressTimer) clearInterval(progressTimer);
+    }
+
+    function renderReelSlide() {
+      clearTimers();
+      const reel = reelsData[currentReelIdx];
+      const slide = reel.slides[currentSlideIdx];
+
+      // Build progress segments
+      const segContainer = document.getElementById("progressSegments");
+      segContainer.innerHTML = reel.slides.map((_, idx) => {
+        const width = idx < currentSlideIdx ? "100%" : "0%";
+        return `<div class="seg-bar"><div class="seg-fill" id="segFill_${idx}" style="width:${width}"></div></div>`;
+      }).join("");
+
+      // Render animated stage
+      document.getElementById("stageScreen").innerHTML = `
+        <span class="step-pill">${slide.step}</span>
+        <div class="phone-mockup">
+          <div class="mock-icon">${slide.icon}</div>
+          <div class="mock-title">${slide.mockTitle}</div>
+          <div class="mock-sub">${slide.mockSub}</div>
+          <div class="mock-btn">${slide.mockBtn}</div>
+        </div>
+        <div class="caption-box">${slide.caption}</div>
+      `;
+
+      if (isPlaying) {
+        startSlideTimer();
+      } else {
+        const activeFill = document.getElementById(`segFill_${currentSlideIdx}`);
+        if (activeFill) activeFill.style.width = "100%";
+      }
+    }
+
+    function startSlideTimer() {
+      const startTime = Date.now();
+      const activeFill = document.getElementById(`segFill_${currentSlideIdx}`);
+
+      progressTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+        if (activeFill) activeFill.style.width = pct + "%";
+      }, 60);
+
+      slideTimer = setTimeout(() => {
+        nextSlide(true);
+      }, SLIDE_DURATION);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById("pauseBtn").textContent = isPlaying ? "Pause" : "Play";
+      if (isPlaying) {
+        renderReelSlide();
+      } else {
+        clearTimers();
+      }
+    }
+
+    function nextSlide(autoAdvance = false) {
+      const reel = reelsData[currentReelIdx];
+      if (currentSlideIdx < reel.slides.length - 1) {
+        currentSlideIdx++;
+        renderReelSlide();
+      } else if (autoAdvance) {
+        currentSlideIdx = 0;
+        renderReelSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        currentSlideIdx--;
+        renderReelSlide();
+      }
+    }
+
+    function jumpToApply() {
+      const cat = reelsData[currentReelIdx].targetCategory;
+      closeReel();
+      setCategory(cat);
+      document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById("loanAmt").value);
+      const annualRate = parseFloat(document.getElementById("interestRate").value);
+      const N = parseInt(document.getElementById("tenureMonths").value, 10);
+
+      document.getElementById("loanAmtVal").textContent = "₹" + P.toLocaleString("en-IN");
+      document.getElementById("rateVal").textContent = annualRate + "%";
+      document.getElementById("tenureVal").textContent = N + " Months";
+
+      const r = annualRate / 12 / 100;
+      const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
+      const totalPayable = emi * N;
+      const totalInterest = totalPayable - P;
+
+      document.getElementById("monthlyEmi").textContent = "₹" + emi.toLocaleString("en-IN");
+      document.getElementById("principalDisp").textContent = "₹" + P.toLocaleString("en-IN");
+      document.getElementById("interestDisp").textContent = "₹" + totalInterest.toLocaleString("en-IN");
+      document.getElementById("totalDisp").textContent = "₹" + totalPayable.toLocaleString("en-IN");
+    }
+
+    // Initial Load
+    renderOffers(products, false);
+    calculateEMI();
+  </script>
+</body>
+</html>
