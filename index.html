@@ -71,7 +71,7 @@
 
     .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 
-    /* Smart Matcher + Tabs */
+    /* Smart Matcher */
     .matcher-box {
       background: var(--card-bg);
       border-radius: 16px;
@@ -110,7 +110,7 @@
     }
     .btn-match:hover { background: var(--accent-hover); }
 
-    /* Big Switcher Tabs (Hides the other section completely) */
+    /* Big Switcher Tabs */
     .switcher-bar {
       display: flex;
       flex-wrap: wrap;
@@ -139,7 +139,6 @@
       box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2);
     }
 
-    /* Hidden utility */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn {
@@ -360,7 +359,7 @@
       </div>
     </div>
 
-    <!-- MAIN SECTION SWITCHER (Only 1 section visible at a time) -->
+    <!-- MAIN SECTION SWITCHER -->
     <div class="switcher-bar" id="mainTabs">
       <button class="switch-btn active" id="btn-loans" onclick="switchTab('loans')">Instant Personal Loans</button>
       <button class="switch-btn" id="btn-cards" onclick="switchTab('cards')">Credit &amp; EMI Cards</button>
@@ -646,244 +645,6 @@
       document.getElementById("principalDisp").textContent = "₹" + P.toLocaleString("en-IN");
       document.getElementById("interestDisp").textContent = "₹" + (tot - P).toLocaleString("en-IN");
       document.getElementById("totalDisp").textContent = "₹" + tot.toLocaleString("en-IN");
-    }
-
-    renderLoans(loanProducts, false);
-    renderCreditCards(creditCardProducts, false);
-    calculateEMI();
-  </script>
-</body>
-</html>
-laried", "self"], incomes: ["mid", "high"], priority: 7
-      },
-      {
-        name: "BOBCARD (Bank of Baroda)",
-        issuer: "Bank of Baroda",
-        cardLabel: "BOBCARD",
-        badge: "5X Rewards",
-        network: "RuPay / Visa",
-        theme: "theme-bob",
-        benefits: [
-          "5X reward points on dining, online shopping & utility bills",
-          "Smart EMI conversion (6 to 36 months) on spends",
-          "1% fuel surcharge waiver & wide acceptance"
-        ],
-        charges: "Annual fee ~₹500 + GST (waived on annual spend milestone / promo).",
-        eligibility: "Age 21–65 yrs, Salaried or Self-employed with PAN & video KYC.",
-        url: "https://sales.gromo.in/co/k83rU999fS",
-        profiles: ["salaried", "self"], incomes: ["mid", "high"], priority: 7
-      }
-    ];
-
-    const reelsData = [
-      {
-        title: "Instant Loan Kaise Apply Karein (4 Steps)",
-        targetSection: "#loans-section",
-        slides: [
-          { step: "Step 1 of 4", icon: "🎯", mockTitle: "Apna Profile Chunein", mockSub: "Salaried, Self-Employed ya Student select karein", mockBtn: "Highlight Best Matches", caption: "Upar filter mein apna Employment Type aur Monthly Income select karein taaki aapko best approval wale lenders dikhein." },
-          { step: "Step 2 of 4", icon: "🏦", mockTitle: "Verified Lender Select Karein", mockSub: "Moneyview, KreditBee, mPokket ya BharatPe chunein", mockBtn: "Check Eligibility & Apply →", caption: "Apni zaroorat ke hisaab se loan amount dekhein aur 'Check Eligibility & Apply' button par click karein." },
-          { step: "Step 3 of 4", icon: "📱", mockTitle: "PAN + Aadhaar Digital KYC", mockSub: "Mobile OTP aur selfie se digital verification", mockBtn: "KYC Verified ✓", caption: "Mobile number, PAN card aur Aadhaar OTP daal kar paperless KYC poora karein." },
-          { step: "Step 4 of 4", icon: "💸", mockTitle: "Direct Bank Disbursal", mockSub: "Offer accept karein aur bank account mein paise payein", mockBtn: "Amount Credited ✓", caption: "EMI plan check karke e-Sign karein. Approval ke baad loan amount seedha aapke bank account mein transfer ho jata hai." }
-        ]
-      },
-      {
-        title: "Lifetime-Free RuPay UPI Card Setup",
-        targetSection: "#credit-cards-section",
-        slides: [
-          { step: "Step 1 of 4", icon: "💳", mockTitle: "RuPay UPI Card Chunein", mockSub: "Kiwi, IndusInd Platinum, Roar ya HDFC Pixel", mockBtn: "Apply Now →", caption: "Credit Cards section mein jakar apni pasand ka Lifetime-Free RuPay Credit Card select karein." },
-          { step: "Step 2 of 4", icon: "📹", mockTitle: "Online Video KYC", mockSub: "Ghar baithe PAN card dikha kar KYC complete karein", mockBtn: "Video KYC Done ✓", caption: "Basic details bharne ke baad bank ke official link par chota sa Video KYC complete karein." },
-          { step: "Step 3 of 4", icon: "📲", mockTitle: "Instant Virtual Card", mockSub: "Card approve hote hi details app mein dikhengi", mockBtn: "Card Activated ✓", caption: "Approval milte hi Virtual RuPay Card generate ho jata hai, jise aap turant use kar sakte hain." },
-          { step: "Step 4 of 4", icon: "⚡", mockTitle: "GPay / PhonePe Se Link Karein", mockSub: "Merchant QR scan karein aur cashback kamayein", mockBtn: "Scan & Pay Ready ✓", caption: "Apne UPI app mein 'Add RuPay Credit Card' par jayein aur merchant payment par rewards/cashback payein." }
-        ]
-      },
-      {
-        title: "Loan Approval Tips & Fraud Alert",
-        targetSection: "#loans-section",
-        slides: [
-          { step: "Rule 1 of 3", icon: "🛡️", mockTitle: "Ek Saath 5 Jagah Apply Na Karein", mockSub: "Zyada inquiries se CIBIL score kam hota hai", mockBtn: "1-2 Best Match Chunein", caption: "Ek hi din mein kai apps par apply karne se hard inquiries badhti hain. Sirf 1 ya 2 matched lenders par hi apply karein." },
-          { step: "Rule 2 of 3", icon: "🚫", mockTitle: "Kabhi Advance Fee Na Dein", mockSub: "RBI-registered lenders pehle paise nahi mangte", mockBtn: "Safe Process", caption: "Agar koi approval ke naam par pehle processing fee ya GST mangta hai, toh woh fraud hai. Fee loan amount se kat kar aati hai." },
-          { step: "Rule 3 of 3", icon: "📈", mockTitle: "Time Par EMI = Higher Limit", mockSub: "Auto-debit (e-NACH) on rakhein", mockBtn: "CIBIL Score Boost ↑", caption: "Apni EMI ya card bill time par bharein. Isse CIBIL score improve hota hai aur agli baar better offers mil sakte hain." }
-        ]
-      }
-    ];
-
-    function renderLoans(list, highlightTop = false) {
-      const grid = document.getElementById("loansGrid");
-      grid.innerHTML = "";
-      list.forEach((item, index) => {
-        const isTop = highlightTop && index < 3;
-        const card = document.createElement("div");
-        card.className = `offer-card${isTop ? " recommended" : ""}`;
-        card.innerHTML = `
-          ${isTop ? `<div class="top-match-ribbon">Top Match</div>` : ""}
-          <div>
-            <div class="card-header">
-              <div class="lender-name">${item.name}</div>
-              <span class="category-badge">${item.badge}</span>
-            </div>
-            <p class="highlight-text">${item.summary}</p>
-            <div class="metrics">
-              <div class="metric-item"><span>${item.metric1Label}</span><strong>${item.metric1Value}</strong></div>
-              <div class="metric-item"><span>${item.metric2Label}</span><strong>${item.metric2Value}</strong></div>
-            </div>
-            <ul class="features-list">${item.features.map(f => `<li>${f}</li>`).join("")}</ul>
-          </div>
-          <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="apply-btn">Check Eligibility &amp; Apply &rarr;</a>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function renderCreditCards(list, highlightTop = false) {
-      const grid = document.getElementById("creditCardsGrid");
-      grid.innerHTML = "";
-      list.forEach((item, index) => {
-        const isTop = highlightTop && index < 3;
-        const card = document.createElement("div");
-        card.className = `cc-card${isTop ? " recommended" : ""}`;
-        card.innerHTML = `
-          ${isTop ? `<div class="top-match-ribbon">Top Match</div>` : ""}
-          <div>
-            <div class="cc-visual ${item.theme}">
-              <div class="cc-top-row">
-                <span class="cc-issuer">${item.issuer}</span>
-                <span class="cc-pill">${item.badge}</span>
-              </div>
-              <div class="cc-chip-row">
-                <div class="cc-chip"></div>
-                <span class="cc-wave">•••• 4592</span>
-              </div>
-              <div class="cc-bottom-row">
-                <span class="cc-card-title">${item.cardLabel}</span>
-                <span class="cc-network">${item.network}</span>
-              </div>
-            </div>
-
-            <div class="cc-name-heading">${item.name}</div>
-
-            <div class="cc-info-block">
-              <div class="cc-info-label">Benefits</div>
-              <ul class="cc-info-list">
-                ${item.benefits.map(b => `<li>${b}</li>`).join("")}
-              </ul>
-            </div>
-
-            <div class="cc-two-col">
-              <div class="cc-info-block" style="margin-bottom:0;">
-                <div class="cc-info-label">Charges / Fees</div>
-                <div class="cc-info-text">${item.charges}</div>
-              </div>
-              <div class="cc-info-block" style="margin-bottom:0;">
-                <div class="cc-info-label">Eligibility</div>
-                <div class="cc-info-text">${item.eligibility}</div>
-              </div>
-            </div>
-          </div>
-
-          <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="apply-btn">Apply Now &rarr;</a>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function applySmartFilter() {
-      const emp = document.getElementById("empType").value;
-      const inc = document.getElementById("incomeSlab").value;
-
-      const filteredLoans = loanProducts
-        .filter(p => (emp === "all" || p.profiles.includes(emp)))
-        .filter(p => (inc === "all" || p.incomes.includes(inc)))
-        .sort((a, b) => b.priority - a.priority);
-
-      const filteredCards = creditCardProducts
-        .filter(p => (emp === "all" || p.profiles.includes(emp)))
-        .filter(p => (inc === "all" || p.incomes.includes(inc)))
-        .sort((a, b) => b.priority - a.priority);
-
-      document.getElementById("loanStatusText").textContent = "Showing best matched personal loans for your selected profile.";
-      document.getElementById("cardStatusText").textContent = "Showing best matched credit & EMI cards for your selected profile.";
-
-      renderLoans(filteredLoans, true);
-      renderCreditCards(filteredCards, true);
-      document.getElementById("loans-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      const isOpen = item.classList.toggle("open");
-      btn.querySelector(".icon").textContent = isOpen ? "−" : "+";
-    }
-
-    let currentReelIdx = 0, currentSlideIdx = 0, slideTimer = null, progressTimer = null, isPlaying = true;
-    const SLIDE_DURATION = 5000;
-
-    function openReel(idx) {
-      currentReelIdx = idx; currentSlideIdx = 0; isPlaying = true;
-      document.getElementById("pauseBtn").textContent = "Pause";
-      document.getElementById("modalReelTitle").textContent = reelsData[idx].title;
-      document.getElementById("reelModal").classList.add("open");
-      renderReelSlide();
-    }
-    function closeReel() { document.getElementById("reelModal").classList.remove("open"); clearTimers(); }
-    function clearTimers() { if (slideTimer) clearTimeout(slideTimer); if (progressTimer) clearInterval(progressTimer); }
-    function renderReelSlide() {
-      clearTimers();
-      const reel = reelsData[currentReelIdx];
-      const slide = reel.slides[currentSlideIdx];
-      document.getElementById("progressSegments").innerHTML = reel.slides.map((_, i) =>
-        `<div class="seg-bar"><div class="seg-fill" id="segFill_${i}" style="width:${i < currentSlideIdx ? "100%" : "0%"}"></div></div>`
-      ).join("");
-      document.getElementById("stageScreen").innerHTML = `
-        <span class="step-pill">${slide.step}</span>
-        <div class="phone-mockup">
-          <div class="mock-icon">${slide.icon}</div>
-          <div class="mock-title">${slide.mockTitle}</div>
-          <div class="mock-sub">${slide.mockSub}</div>
-          <div class="mock-btn">${slide.mockBtn}</div>
-        </div>
-        <div class="caption-box">${slide.caption}</div>
-      `;
-      if (isPlaying) {
-        const start = Date.now();
-        const fill = document.getElementById(`segFill_${currentSlideIdx}`);
-        progressTimer = setInterval(() => {
-          if (fill) fill.style.width = Math.min(100, ((Date.now() - start) / SLIDE_DURATION) * 100) + "%";
-        }, 60);
-        slideTimer = setTimeout(() => nextSlide(true), SLIDE_DURATION);
-      }
-    }
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      document.getElementById("pauseBtn").textContent = isPlaying ? "Pause" : "Play";
-      if (isPlaying) renderReelSlide(); else clearTimers();
-    }
-    function nextSlide(auto = false) {
-      const reel = reelsData[currentReelIdx];
-      if (currentSlideIdx < reel.slides.length - 1) { currentSlideIdx++; renderReelSlide(); }
-      else if (auto) { currentSlideIdx = 0; renderReelSlide(); }
-    }
-    function prevSlide() { if (currentSlideIdx > 0) { currentSlideIdx--; renderReelSlide(); } }
-    function jumpToApply() {
-      const target = reelsData[currentReelIdx].targetSection;
-      closeReel();
-      document.querySelector(target).scrollIntoView({ behavior: "smooth" });
-    }
-
-    function calculateEMI() {
-      const P = parseFloat(document.getElementById("loanAmt").value);
-      const annualRate = parseFloat(document.getElementById("interestRate").value);
-      const N = parseInt(document.getElementById("tenureMonths").value, 10);
-      document.getElementById("loanAmtVal").textContent = "₹" + P.toLocaleString("en-IN");
-      document.getElementById("rateVal").textContent = annualRate + "%";
-      document.getElementById("tenureVal").textContent = N + " Months";
-      const r = annualRate / 12 / 100;
-      const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
-      const totalPayable = emi * N;
-      const totalInterest = totalPayable - P;
-      document.getElementById("monthlyEmi").textContent = "₹" + emi.toLocaleString("en-IN");
-      document.getElementById("principalDisp").textContent = "₹" + P.toLocaleString("en-IN");
-      document.getElementById("interestDisp").textContent = "₹" + totalInterest.toLocaleString("en-IN");
-      document.getElementById("totalDisp").textContent = "₹" + totalPayable.toLocaleString("en-IN");
     }
 
     renderLoans(loanProducts, false);
