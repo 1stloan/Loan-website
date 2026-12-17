@@ -110,10 +110,9 @@
     }
     .btn-match:hover { background: var(--accent-hover); }
 
-    /* Big Switcher Tabs */
+    /* Switcher Tabs (ONLY Loans & Credit Cards) */
     .switcher-bar {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
       background: #e2e8f0;
       padding: 6px;
@@ -122,7 +121,6 @@
     }
     .switch-btn {
       flex: 1;
-      min-width: 140px;
       padding: 12px 16px;
       border: none;
       border-radius: 9px;
@@ -254,7 +252,8 @@
     .apply-btn:hover { background: var(--primary-dark); }
     .recommended .apply-btn { background: var(--accent); }
 
-    /* Tools & Guides Tab */
+    /* Always-Visible Sections: Videos, EMI Calculator & FAQ */
+    .always-section { margin: 40px 0 28px; }
     .reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
     .reel-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
     .reel-thumb { height: 150px; padding: 14px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
@@ -320,9 +319,11 @@
     <div class="nav-container">
       <a href="#" class="logo">1st<span>Loan</span>.in</a>
       <nav class="nav-links">
-        <a onclick="switchTab('loans')">Personal Loans</a>
-        <a onclick="switchTab('cards')">Credit &amp; EMI Cards</a>
-        <a onclick="switchTab('guides')">Videos, EMI &amp; FAQ</a>
+        <a onclick="switchTab('loans'); document.getElementById('mainTabs').scrollIntoView({behavior:'smooth'});">Personal Loans</a>
+        <a onclick="switchTab('cards'); document.getElementById('mainTabs').scrollIntoView({behavior:'smooth'});">Credit &amp; EMI Cards</a>
+        <a href="#videos-section">Videos</a>
+        <a href="#emi-section">EMI Calculator</a>
+        <a href="#faq-section">FAQ</a>
       </nav>
     </div>
   </header>
@@ -359,11 +360,10 @@
       </div>
     </div>
 
-    <!-- MAIN SECTION SWITCHER -->
+    <!-- MAIN SECTION SWITCHER (Only Loans & Credit Cards) -->
     <div class="switcher-bar" id="mainTabs">
       <button class="switch-btn active" id="btn-loans" onclick="switchTab('loans')">Instant Personal Loans</button>
       <button class="switch-btn" id="btn-cards" onclick="switchTab('cards')">Credit &amp; EMI Cards</button>
-      <button class="switch-btn" id="btn-guides" onclick="switchTab('guides')">Videos, EMI &amp; FAQ</button>
     </div>
 
     <!-- TAB 1: ONLY PERSONAL LOANS -->
@@ -380,8 +380,8 @@
       <div class="cc-grid" id="creditCardsGrid"></div>
     </section>
 
-    <!-- TAB 3: VIDEOS, EMI CALCULATOR & FAQ -->
-    <section class="tab-panel" id="panel-guides">
+    <!-- ALWAYS VISIBLE: VIDEOS -->
+    <section class="always-section" id="videos-section">
       <h2 class="section-heading">How to Apply — Quick Video Guides</h2>
       <p class="section-sub">Watch 20-second animated guides to complete your application smoothly.</p>
       <div class="reels-grid">
@@ -419,50 +419,52 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="emi-box">
-        <h2 class="section-heading">Personal Loan EMI Calculator</h2>
-        <div class="emi-grid" style="margin-top:12px;">
-          <div>
-            <div class="slider-group">
-              <div class="slider-header"><span>Loan Amount</span><span id="loanAmtVal">₹50,000</span></div>
-              <input type="range" id="loanAmt" min="5000" max="500000" step="5000" value="50000" oninput="calculateEMI()" />
-            </div>
-            <div class="slider-group">
-              <div class="slider-header"><span>Interest Rate (p.a.)</span><span id="rateVal">18%</span></div>
-              <input type="range" id="interestRate" min="11" max="36" step="0.5" value="18" oninput="calculateEMI()" />
-            </div>
-            <div class="slider-group">
-              <div class="slider-header"><span>Tenure (Months)</span><span id="tenureVal">12 Months</span></div>
-              <input type="range" id="tenureMonths" min="3" max="60" step="3" value="12" oninput="calculateEMI()" />
-            </div>
+    <!-- ALWAYS VISIBLE: EMI CALCULATOR -->
+    <section class="emi-box" id="emi-section">
+      <h2 class="section-heading">Personal Loan EMI Calculator</h2>
+      <div class="emi-grid" style="margin-top:12px;">
+        <div>
+          <div class="slider-group">
+            <div class="slider-header"><span>Loan Amount</span><span id="loanAmtVal">₹50,000</span></div>
+            <input type="range" id="loanAmt" min="5000" max="500000" step="5000" value="50000" oninput="calculateEMI()" />
           </div>
-          <div class="emi-result-box">
-            <div style="font-size:0.88rem;color:#475569;font-weight:600;">Estimated Monthly EMI</div>
-            <div class="emi-amount" id="monthlyEmi">₹4,584</div>
-            <div class="emi-breakdown">
-              <div><div style="color:#64748b;">Principal</div><strong id="principalDisp">₹50,000</strong></div>
-              <div><div style="color:#64748b;">Total Interest</div><strong id="interestDisp">₹5,008</strong></div>
-              <div><div style="color:#64748b;">Total Payable</div><strong id="totalDisp">₹55,008</strong></div>
-            </div>
+          <div class="slider-group">
+            <div class="slider-header"><span>Interest Rate (p.a.)</span><span id="rateVal">18%</span></div>
+            <input type="range" id="interestRate" min="11" max="36" step="0.5" value="18" oninput="calculateEMI()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-header"><span>Tenure (Months)</span><span id="tenureVal">12 Months</span></div>
+            <input type="range" id="tenureMonths" min="3" max="60" step="3" value="12" oninput="calculateEMI()" />
+          </div>
+        </div>
+        <div class="emi-result-box">
+          <div style="font-size:0.88rem;color:#475569;font-weight:600;">Estimated Monthly EMI</div>
+          <div class="emi-amount" id="monthlyEmi">₹4,584</div>
+          <div class="emi-breakdown">
+            <div><div style="color:#64748b;">Principal</div><strong id="principalDisp">₹50,000</strong></div>
+            <div><div style="color:#64748b;">Total Interest</div><strong id="interestDisp">₹5,008</strong></div>
+            <div><div style="color:#64748b;">Total Payable</div><strong id="totalDisp">₹55,008</strong></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="faq-box">
-        <h2 class="section-heading" style="margin-bottom:8px;">Aksar Pooche Jaane Wale Sawal (FAQ)</h2>
-        <div class="faq-item open">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>1. Kya eligibility check karne se CIBIL score kam hota hai?</span><span>−</span></button>
-          <div class="faq-a">1stLoan.in par filter karke offers dekhne se CIBIL score par koi asar nahi padta. Hard inquiry tabhi hoti hai jab aap partner page par final application submit karte hain.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>2. Instant personal loan ke liye kaunse documents chahiye?</span><span>+</span></button>
-          <div class="faq-a">Aam taur par sirf PAN card, Aadhaar card (OTP verification ke liye), aur active bank account chahiye hota hai.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>3. Kya loan lene se pehle advance fee deni padti hai?</span><span>+</span></button>
-          <div class="faq-a">Nahi. RBI-registered banks aur NBFCs loan approve hone se pehle kabhi advance paise nahi mangte. Processing fee disburse hone wale amount se kat kar aati hai.</div>
-        </div>
+    <!-- ALWAYS VISIBLE: FAQ -->
+    <section class="faq-box" id="faq-section">
+      <h2 class="section-heading" style="margin-bottom:8px;">Aksar Pooche Jaane Wale Sawal (FAQ)</h2>
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>1. Kya eligibility check karne se CIBIL score kam hota hai?</span><span>−</span></button>
+        <div class="faq-a">1stLoan.in par filter karke offers dekhne se CIBIL score par koi asar nahi padta. Hard inquiry tabhi hoti hai jab aap partner page par final application submit karte hain.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>2. Instant personal loan ke liye kaunse documents chahiye?</span><span>+</span></button>
+        <div class="faq-a">Aam taur par sirf PAN card, Aadhaar card (OTP verification ke liye), aur active bank account chahiye hota hai.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>3. Kya loan lene se pehle advance fee deni padti hai?</span><span>+</span></button>
+        <div class="faq-a">Nahi. RBI-registered banks aur NBFCs loan approve hone se pehle kabhi advance paise nahi mangte. Processing fee disburse hone wale amount se kat kar aati hai.</div>
       </div>
     </section>
   </div>
@@ -633,7 +635,7 @@
     function togglePlay() { playing = !playing; document.getElementById("pauseBtn").textContent = playing ? "Pause" : "Play"; if (playing) renderSlide(); else { clearTimeout(sTimer); clearInterval(pTimer); } }
     function nextSlide(auto = false) { const r = reelsData[rIdx]; if (sIdx < r.slides.length - 1) { sIdx++; renderSlide(); } else if (auto) { sIdx = 0; renderSlide(); } }
     function prevSlide() { if (sIdx > 0) { sIdx--; renderSlide(); } }
-    function jumpToApply() { const t = reelsData[rIdx].targetTab; closeReel(); switchTab(t); }
+    function jumpToApply() { const t = reelsData[rIdx].targetTab; closeReel(); switchTab(t); document.getElementById('mainTabs').scrollIntoView({behavior:'smooth'}); }
 
     function calculateEMI() {
       const P = +document.getElementById("loanAmt").value, ar = +document.getElementById("interestRate").value, N = +document.getElementById("tenureMonths").value;
